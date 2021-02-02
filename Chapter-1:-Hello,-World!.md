@@ -1,5 +1,3 @@
-# Chapter 1: Hello, World!
-
 With all that out of the way, let's finally get to some actual coding. In this first step, you'll be putting a window on the screen that shows the canonical 'Hello, World!' string. If you've properly familiarized yourself with your tools, you might already have an inkling of how to do this.
 
 The first question we'll have to ask ourselves is: 'At what point in time do we add this window?'. In Factorio, you can only do things in reaction to an event. In our case, we'll be chooing the [on_player_created](https://lua-api.factorio.com/latest/events.html#on_player_created) event. It runs, as the name implies, the first time a player starts a map or joins a multiplayer game, and only then.

@@ -1,5 +1,3 @@
-# Chapter 0: Familiarizing Yourself With The Tools
-
 Building custom GUIs is (apart from some of the styling) entirely done at runtime, meaning your code will live in `control.lua`. There are actually only three distinct classes (plus some events) of the [runtime API](https://lua-api.factorio.com/latest/index.html) that we care about.
 
 First, there is [LuaGui](https://lua-api.factorio.com/latest/LuaGui.html), which is our jumping-off point. It is found on every [LuaPlayer](https://lua-api.factorio.com/latest/LuaPlayer.html#LuaPlayer.gui) and gives access to the top level elements that you'll be adding your own ones to. Especially relevant here is [LuaGui.screen](https://lua-api.factorio.com/latest/LuaGui.html#LuaGui.screen) as it's the one you'll be using the most.
