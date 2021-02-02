@@ -8,6 +8,7 @@ Before you jump into the actual chapters, it is important to take a look at the 
 
 - [Chapter 0: Familiarizing Yourself With Your Tools](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-0:-Familiarizing-Yourself-With-The-Tools)
 - [Chapter 1: Hello, World!](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-1:-Hello,-World!)
+- [Chapter 2: Pressing The Button](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-2:-Pressing-The-Button)
 
 ## Advanced Topics *[Work in Progress]*
 
