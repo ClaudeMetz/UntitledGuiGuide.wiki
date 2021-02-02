@@ -1,0 +1,21 @@
+This project aims to teach you about building custom interfaces in [Factorio](https://factorio.com). It does so in two parts: First, a chapterized tutorial that guides you through the process, starting at the very basics of element creation and interaction handling. Second, it provides a loose collection of advanced topics that you can use to expand your knowledge.
+
+## Main Tutorial
+
+This tutorial will guide you through all the relevant steps of creating a GUI, including the creation, styling and updating of the individual elements, and the reaction to user actions. This process is pretty involved, so please take your time. Creating custom interfaces in Factorio requires you to learn a lot of the general concepts involved in modding, so if this is your first time working on a mod, it'll take you a bit to get going.
+
+Before you jump into the actual chapters, it is important to take a look at the ['Before You Get Started']() section to make sure everyone is on the same page. These are the chapters that make up the tutorial:
+
+- [Chapter 0: Familiarizing Yourself With Your Tools]()
+- [Chapter 1: Hello, World!]()
+
+## Advanced Topics *[Work in Progress]*
+
+This is a collection of topics that go into some of the more advanced parts of GUI modding. They can be read and understood on their own, and are unrelated to the main tutorial. They do however presuppose a certain level of knowledge about working with GUIs in Factorio, so feel free to work through the tutorial to get up to speed.
+
+These are the topics that I plan to cover in the near future:
+
+- Looking For Inspiration
+- Style Prototypes
+- `mod-gui`
+- Maipulating Vanilla GUIs - Both replace them, and add relative elements

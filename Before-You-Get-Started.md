@@ -1,0 +1,11 @@
+This guide pre-supposes that you are familiar with the very basics of modding in Factorio. If you are not, you can learn about it in the [general modding tutorial](https://wiki.factorio.com/Tutorial:Modding_tutorial/Gangsir). You don't necessarily need to go through the [tutorial mod](https://wiki.factorio.com/Tutorial:Modding_tutorial/Gangsir#The_tutorial_mod) itself, as it mostly concerns itself with data stage modding. It doesn't hurt though. [This other](https://wiki.factorio.com/Tutorial:Scripting#Saving_data_&_the_global_table) tutorial also explains events and the `global` table.
+
+This is also neither a programming nor lua tutorial, please have a look at external resources like [this lua tutorial](http://www.lua.org/pil/1.html) instead. The tutorial also makes use of [localised strings](https://wiki.factorio.com/Tutorial:Localisation), which won't be explicitly explained. You should also be familiar with the basics of how the Factorio [global table](https://lua-api.factorio.com/latest/Global.html) works as we'll be using it to store some data.
+
+Lastly, it is important to note that this is not a style guide. It shows you how the technical side of building a GUI works, but not necessarily which pre-made styles to use and how to properly lay out your interface. Please refer to Raiguard's [style guide](https://github.com/raiguard/Factorio-SmallMods/wiki/GUI-Style-Guide) [work in progress!] for a proper style guide after you've got the basics of this tutorial down.
+
+## Following Along
+
+During the course of this tutorial, we'll be building a small GUI that illustrates the concepts that are being taught. To that end, you'll find a zipped version of the mod after every chapter of the tutorial that can be used to verify the code you wrote, or to just use directly to avoid you having to put the snippets of code together yourself.
+
+We'll be starting from a bare-bones project that you can download [here](https://github.com/ClaudeMetz/UntitledGuiGuide/raw/master/code/chapter-0/UntitledGuiGuide_1.1.0.zip). It has a basic `info.json`, a `control.lua` file that disables the freeplay intro cinematic, a `data.lua` that adds some style prototypes, and locale file that we'll be using down the line. If you're not familiar with how to set up a mod, please refer to the 'Before you get started' section to learn more before you proceed.
