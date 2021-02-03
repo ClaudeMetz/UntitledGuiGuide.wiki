@@ -38,7 +38,7 @@ Load up these changes and push the button. It should now disable our control ele
 
 ![Screenshot of frame with disabled slider and textfield](https://github.com/ClaudeMetz/UntitledGuiGuide/blob/master/images/slider_inactive.png?raw=true)
 
-With that done and working, we turn to syncing up our slider and textfield. To do that, we'll need to listen to their respective events and adjust appropriately. All the techniques used here have been shown already, so we won't go into detail. Feel free to try to try building it yourself first; it's good practice.
+With that done and working, we turn to syncing up our slider and textfield. To do that, we'll need to listen to their respective events and adjust appropriately. All the techniques used here have been shown already, so feel free to try to try building it yourself first; it's good practice.
 
 ```lua
 script.on_event(defines.events.on_gui_value_changed, function(event)
@@ -71,9 +71,9 @@ end)
 
 The proceedure for both is similar: First, we need to make sure the event we recieved was for one of our elements in the first place, which is done by checking its `name`. Then, we aquire reference to the `player` and to their table in `global`, as we'll need them both. After that, we need to extract and retain the new value of the slider or textfield. For the slider, this is straightforward. As it is already guaranteed to be between our minimum of `0` and our maximum of `#item_sprites`, we can just save it to `global` straight away.
 
-For the textfield, we'll need to apply some more input sanitization. The options we chose when creating the textfield already guarantee that it can only contain positive integers, but it doesn't limit their range at all. Before that though, we should make sure there's any number in the textfield in the first place. If not, we default to `0`. If there is indeed a number in it, we need to make sure it's within our limit of `#item_sprites`, which we can do using `math.min()`.
+For the textfield, we'll need to apply some more input sanitization. The options we chose when creating the textfield already guarantee that it can only contain positive integers, but it doesn't limit their range at all. Before that though, we should make sure there's any number in the textfield in the first place. If not, we default to `0`. If there is indeed a number in it, we need to make sure to limit it to a maximum value of `#item_sprites`, which we can do using `math.min()`.
 
-Lastly, we climb through our element hierarchy to reach the other element inside the `controls_flow`, allowing us to set its value to the newly selected one. In this particular case, there is an easier way to get through the other element: Using [.parent](https://lua-api.factorio.com/latest/LuaGuiElement.html#LuaGuiElement.parent) on the element that was changed to get to `controls_flow` right away. As an example, to get to the textfield in the slider handler, we'd have to do `event.element.parent.ugg_controls_textfield`. This is an alternative approach to reaching an element starting at `screen`, but it is not very useful in every situation.
+Lastly, we climb through our element hierarchy again to reach the other element inside the `controls_flow`, allowing us to set its value to the newly selected one. In this particular case, there is an easier way to get through the other element: Using [.parent](https://lua-api.factorio.com/latest/LuaGuiElement.html#LuaGuiElement.parent) on the element that was changed to get to `controls_flow` right away. As an example, to get to the textfield in the slider handler, we could do `event.element.parent.ugg_controls_textfield`. This general approach is an alternative to reaching an element by starting at `screen`, but it is not applicable to every situation.
 
 You'll have noticed that we also saved the value of our slider/textfield to a new `global` variable called `button_count`, which will come in useful in the next chapter. Same as with `controls_active`, we' need to initialize a value for that field in `on_player_created`, so we add it in the appropriate spot:
 
