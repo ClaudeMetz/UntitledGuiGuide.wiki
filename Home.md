@@ -6,7 +6,7 @@ This tutorial will guide you through all the relevant steps of creating a GUI, i
 
 Before you jump into the actual chapters, it is important to take a look at the ['Before You Get Started'](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Before-You-Get-Started)-section to make sure everyone is on the same page. These are the chapters that make up the tutorial:
 
-- [Chapter 0: Familiarizing Yourself With Your Tools](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-0:-Familiarizing-Yourself-With-The-Tools)
+- [Chapter 0: Your Tools And You](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-0:-Your-Tools-And-You)
 - [Chapter 1: Hello, World!](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-1:-Hello,-World!)
 - [Chapter 2: Pressing The Button](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-2:-Pressing-The-Button)
 - [Chapter 3: Applying Yourself](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-3:-Applying-Yourself)
