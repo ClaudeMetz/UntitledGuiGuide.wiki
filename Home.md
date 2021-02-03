@@ -10,7 +10,7 @@ Before you jump into the actual chapters, it is important to take a look at the 
 - [Chapter 1: Hello, World!](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-1:-Hello,-World!)
 - [Chapter 2: Pressing The Button](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-2:-Pressing-The-Button)
 - [Chapter 3: Applying Yourself](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-3:-Applying-Yourself)
-- [Chapter 4: Putting Sprites Into Buttons](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-4:-Putting-Sprites-Into-Buttons)
+- [Chapter 4: Variable Amounts of Yellow](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-4:-Variable-Amounts-Of-Yellow)
 
 ## Advanced Topics *[Work in Progress]*
 
