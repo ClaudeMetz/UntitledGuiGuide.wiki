@@ -11,6 +11,7 @@ Before you jump into the actual chapters, it is important to take a look at the 
 - [Chapter 2: Pressing The Button](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-2:-Pressing-The-Button)
 - [Chapter 3: Applying Yourself](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-3:-Applying-Yourself)
 - [Chapter 4: Variable Amounts of Yellow](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-4:-Variable-Amounts-Of-Yellow)
+- [Chapter 5: Tagging Your Friends](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-5:-Tagging-Your-Friends)
 
 ## Advanced Topics *[Work in Progress]*
 
@@ -22,3 +23,9 @@ These are the topics that I plan to cover in the near future:
 - Style Prototypes
 - `mod-gui`
 - Maipulating Vanilla GUIs - Both replace them, and add relative elements
+
+----
+
+If this tutorial was helpful to you, please consider supporting me. Thanks!
+
+[![ko-fi](https://www.ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/U7U01S2Q9)

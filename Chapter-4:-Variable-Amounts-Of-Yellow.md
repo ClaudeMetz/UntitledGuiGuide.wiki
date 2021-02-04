@@ -30,17 +30,17 @@ local function build_sprite_buttons(player)
 
     local number_of_buttons = player_global.button_count
     for i = 1, number_of_buttons do
-        local item_sprite_path = "item/" .. item_sprites[i]
-        button_table.add{type="sprite-button", sprite=item_sprite_path, style="recipe_slot_button"}
+        local sprite_name = item_sprites[i]
+        button_table.add{type="sprite-button", sprite=("item/" .. sprite_name), style="recipe_slot_button"}
     end
 end
 ```
 
 The first order of business is to aquire a reference to the player's table in `global` as we'll need that later on. Then, we need to fetch the `table`-element our buttons go into, the process for which should be familiar to you by now. Once we have that, we need to [clear()](https://lua-api.factorio.com/latest/LuaGuiElement.html#LuaGuiElement.clear) it, which removes any elements that the `table`-element contains. The first time this function is called, there will obviously not be anything in it, but that's fine. This is for when we call the function later on to have it apply the 'pave and rebuild'-technique.
 
-Then, we come to the construction of the buttons. We'll want to have exactly as many as the user configures, which is why we extract the `button_count` value we stored in `global` earlier. The fact that we can easily do this in this unrelated function is one of the main reasons we want to save that number in `global`. It allows us to call the function from anywhere at any point, without needing to give it any parameters except a reference to the `player`, and it can gather what it needs itself. This makes this a very convenient method because just adding a simple function call anywhere without any preparation will do the trick.
+Then, we come to the construction of the buttons. We'll want to have exactly as many as the user configures, which is why we extract the `button_count` value we stored in `global` earlier. The fact that we can easily retrieve this value in this unrelated function is one of the main reasons we want to save that number in `global`. It allows us to call the function from anywhere at any point, without needing to give it any parameters except a reference to the `player`, and it can gather what it needs itself. This makes this a very convenient method because just adding a simple function call anywhere without any preparation will do the trick.
 
-Finally, there's the actual construction of the buttons. We loop through our list up to the number of buttons the user wants to see. Adding a GUI element has become routine by now; We configure the `type`, a `sprite` that needs to be [formatted](https://lua-api.factorio.com/latest/Concepts.html#SpritePath) first by prefixing `item/`, and an appropriate `style`.
+Finally, there's the actual construction of the buttons. We loop through our list, up to the number of buttons the user wants to see. We first get the appropriate name from `item_sprites` using our running index. After that, we add the GUI element by configuring the proper `type`, a `sprite` that needs to be [formatted](https://lua-api.factorio.com/latest/Concepts.html#SpritePath) first by prefixing `item/`, and an appropriate `style`.
 
 Now that we have this handy function, all we need to do is to make sure that we call it when the desired amount of buttons changes, which is at the end of both the `on_gui_value_changed` and `on_gui_text_changed`. Go ahead and add the function call from above to both of those, then load these changes and play with the slider. It should look like this:
 
