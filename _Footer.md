@@ -1,1 +1,0 @@
-If this tutorial was valuable for you, please consider supporting me: [![ko-fi](https://www.ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/U7U01S2Q9)
