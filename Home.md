@@ -16,12 +16,13 @@ Before you jump into the actual chapters, it is important to take a look at the 
 - [Chapter 7: Taking a Shortcut](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-7:-Taking-a-Shortcut)
 - [Chapter 8: The Great Migration](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-8:-The-Great-Migration)
 
-## Advanced Topics *[Work in Progress]*
+## Advanced Topics
 
 This is a collection of topics that go into some of the more advanced parts of GUI modding. They can be read and understood on their own, and are unrelated to the main tutorial. They do however presuppose a certain level of knowledge about working with GUIs in Factorio, so feel free to work through the tutorial to get up to speed.
 
 - [Topic: Interface Styling](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Topic:-Interface-Styling)
 - [Topic: mod-gui](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Topic:-mod-gui)
+- [Topic: Modifying Vanilla GUIs](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Topic:-Modifying-Vanilla-GUIs)
 
 ----
 
