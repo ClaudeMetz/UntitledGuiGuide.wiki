@@ -14,6 +14,7 @@ Before you jump into the actual chapters, it is important to take a look at the 
 - [Chapter 5: Tagging Your Friends](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-5:-Tagging-Your-Friends)
 - [Chapter 6: Caring About Other People](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-6:-Caring-About-Other-People)
 - [Chapter 7: Taking a Shortcut](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-7:-Taking-a-Shortcut)
+- [Chapter 8: The Great Migration](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Chapter-8:-The-Great-Migration)
 
 ## Advanced Topics *[Work in Progress]*
 
