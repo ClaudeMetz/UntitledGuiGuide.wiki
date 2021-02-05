@@ -20,10 +20,10 @@ Before you jump into the actual chapters, it is important to take a look at the 
 
 This is a collection of topics that go into some of the more advanced parts of GUI modding. They can be read and understood on their own, and are unrelated to the main tutorial. They do however presuppose a certain level of knowledge about working with GUIs in Factorio, so feel free to work through the tutorial to get up to speed.
 
+- [Topic: Interface Styling](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Topic:-Interface-Styling)
+
 These are the topics that I plan to cover in the near future:
 
-- Looking For Inspiration
-- Style Prototypes
 - `mod-gui`
 - Maipulating Vanilla GUIs - Both replace them, and add relative elements
 
