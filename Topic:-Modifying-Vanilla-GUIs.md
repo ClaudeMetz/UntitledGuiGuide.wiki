@@ -2,7 +2,7 @@ It is a somewhat frequent occurence to want a mod to add to or modify an existin
 
 Before we get to that, let's quickly go into why you can't modify vanilla interfaces. They look just like what us mods can do, right? Alas, they are programmed using a different backend, which is not even in lua, but in C++. This alone makes them incompatible, but there's other reasons too. For one, the vanilla GUI toolset can use some widgets us mods can not, like the train schedule GUI for example having a list you can reorder by dragging. Also, modded interfaces are necessarily part of the game state due to the nature of mods, meaning they are saved and loaded alongside the game world. Vanilla interfaces don't have this restriction, allowing them some freedoms that would lead a mod to desync.
 
-Now, the two general approaches 'modifying' vanilla GUIs are either replacing them entirely or attaching a relative element to them. We'll go into both in order.
+Now, the two general approaches 'modifying' vanilla GUIs are either replacing them entirely or attaching a relative element to them. We'll take a look at both.
 
 ## Building Your Own Replacement
 
@@ -36,4 +36,27 @@ The biggest showstopper with this approach can be something else entirely though
 
 ## Using Relative Elements
 
-A more light-weight solution to fully replacing a base-game interface are relative elements.
+A more lightweight solution to fully replacing a base-game interface are relative elements. They allow you to attach your own GUI to the sides of most vanilla interfaces. This obviously limits what you can accomplish as you're not able to actually modify anything the base game shows. Nonetheless, adding a button here or a piece of text there can be really powerful, and save you from more involved solutions.
+
+There's not actually much else in terms of pros and cons, you'll know when your particular situation can be solved by using relative elements or not. So let's have a look at the implementation then. To illustrate, we'll simply attach every player's name to their inventory, so they don't forget. The code for it looks like this:
+
+```lua
+script.on_event(defines.events.on_player_created, function(event)
+    local player = game.get_player(event.player_index)
+    local anchor = {gui=defines.relative_gui_type.controller_gui, position=defines.relative_gui_position.top}
+    local frame = player.gui.relative.add{type="frame", anchor=anchor}
+    frame.add{type="label", caption=player.name}
+end)
+```
+
+Adding a relative element is pretty similar to adding any other element. One important difference is that you'll have to `add` your element to the [LuaGui.relative](https://lua-api.factorio.com/latest/LuaGui.html#LuaGui.relative) top level element, instead of `screen` or any other you might be used to. The second one is that you need to specifiy a [GuiAnchor](https://lua-api.factorio.com/latest/Concepts.html#GuiAnchor) on the element you add to `.relative` so the game knows where it should attatch it to.
+
+`GuiAnchor` has two main attributes that need to be set. The first one is called `gui` and needs to be one of the values listed in [defines.relative_gui_type](https://lua-api.factorio.com/latest/defines.html#defines.relative_gui_type). This is a list of the various types of vanilla interface that you can attach your GUI to. You'll need to read through it to find what the interface you are looking for is called. In our example, we used `controller_gui`, which refers to the player's inventory and crafting screen.
+
+The second required attribute is `position`, which needs to be one of the four values of [defines.relative_gui_position](https://lua-api.factorio.com/latest/defines.html#defines.relative_gui_position). They simply specify which of the four sides of the target GUI should your custom element attach to. It'll always attach it to the top of the right and left sides, and to the left of the top and bottom sides. As the GUI element you add is a totally standard one besides the `anchor`, you can use standard style attributes like [LuaStyle.margin](https://lua-api.factorio.com/latest/LuaStyle.html#LuaStyle.margin) to adjust the position of your elements as you prefer.
+
+Loading up this piece of code then will give every player that joins a nametag like this one:
+
+![Screenshot of text relative to player GUI](https://github.com/ClaudeMetz/UntitledGuiGuide/blob/master/images/relative_gui.png?raw=true)
+
+There are a lot of possibilities this system affords you, like specifying `type` and `name(s)` on your `GuiAnchor`, which you can use to refine your placement. Feel free to play around with it to achieve the desired results.
