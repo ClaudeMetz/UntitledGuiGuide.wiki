@@ -21,7 +21,7 @@ Running this then code will make our little window look like this:
 
 If you interact with this interface, you'll quickly notice that when you move the slider, the textfield doesn't update, and vice-versa. This is because these two elements are essentially separate in the eye of the game. They look like they belong together, but we need to implement the desired behavior ourselves. Also, our button still works as before, but it'd make more sense if we could actually use it to enable and disable the slider and textbox. Let's start by making the button do some work.
 
-For this, we'll need to expand our `on_gui_click` handler, more specifically the part where we have actually verified that the user has actually clicked our button. The problem that comes up is that while the event provides a reference to the button that was clicked, it doesn't give us any other elements. We'll need to 'find' those ourselves. Addd this code snippet towards the end of our `on_gui_click` handler:
+For this, we'll need to expand our `on_gui_click` handler, more specifically the part where we have actually verified that the user has actually clicked our button. The problem that comes up is that while the event provides a reference to the button that was clicked, it doesn't give us any other elements. We'll need to 'find' those ourselves. Add this code snippet towards the end of our `on_gui_click` handler:
 
 ```lua
 local player = game.get_player(event.player_index)
