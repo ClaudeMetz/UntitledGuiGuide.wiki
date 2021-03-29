@@ -23,9 +23,3 @@ This is a collection of topics that go into some of the more advanced parts of G
 - [Topic: Interface Styling](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Topic:-Interface-Styling)
 - [Topic: mod-gui](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Topic:-mod-gui)
 - [Topic: Modifying Vanilla GUIs](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Topic:-Modifying-Vanilla-GUIs)
-
-----
-
-If this tutorial was helpful to you, please consider supporting me. Thanks!
-
-[![ko-fi](https://www.ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/U7U01S2Q9)
