@@ -1,4 +1,4 @@
-`mod-gui` is a little system the developers built into the game to try and give modders a unified way to present some buttons and small windows to the user. It's existed for quite a while, but never got official documentation besides the comments in its lua source file (found in `Factorio/data/core/lualib/mod-gui.lua`). It has also been replaced by the [shortcut bar](https://wiki.factorio.com/Shortcut_bar) and the ability to place frames anywhere using [LuaGui.screen](https://lua-api.factorio.com/latest/LuaGui.html#LuaGui.screen), but as it's still widely used, it makes sense to document it nonetheless.
+`mod-gui` is a little system the developers built into the game to try and give modders a unified way to present some buttons and small windows to the user. It's existed for quite a while, but never got official documentation besides the comments in its lua source file (found in `Factorio/data/core/lualib/mod-gui.lua`). It has mostly been replaced by the [shortcut bar](https://wiki.factorio.com/Shortcut_bar) and the ability to place frames anywhere using [LuaGui.screen](https://lua-api.factorio.com/latest/LuaGui.html#LuaGui.screen), but as it's still widely used, it makes sense to document it nonetheless.
 
 ## `mod-gui` Buttons
 
@@ -6,7 +6,7 @@ Starting with the button part, which will look something like this in-game:
 
 ![Screenshot highlighting the button flow](https://github.com/ClaudeMetz/UntitledGuiGuide/blob/master/images/mod_gui_button_flow.png?raw=true)
 
-This collection of buttons on the top left of the screen can be added to by any mod that wants to do so. Before this existed, mods added buttons of varying styles and sizes to the top left, which was quite messy. This library's goal is to unify the location and style used so it all blends together nicely. Do note that this is a legacy system. You should strongly consider using a [shortcut](https://wiki.factorio.com/Prototype/Shortcut) instead for any new mod.
+This collection of buttons on the top left of the screen can be added to by any mod that wants to do so. Before this existed, mods added buttons of varying styles and sizes to the top left, which was quite messy. This library's goal is to unify the location and style used so it all blends together nicely. Do note that this is a legacy system. You should consider using a [shortcut](https://wiki.factorio.com/Prototype/Shortcut) instead for any new mod.
 
 Adding the button itself is pretty straightforward, there's just two aspects that need to be correct: The parent and the style of your button. A typical creation looks something like this:
 
