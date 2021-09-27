@@ -75,7 +75,7 @@ For the textfield, we'll need to apply some more input sanitization. The options
 
 Lastly, we climb through our element hierarchy again to reach the other element inside the `controls_flow`, allowing us to set its value to the newly selected one. In this particular case, there is an easier way to get through the other element: Using [.parent](https://lua-api.factorio.com/latest/LuaGuiElement.html#LuaGuiElement.parent) on the element that was changed to get to `controls_flow` right away. As an example, to get to the textfield in the slider handler, we could do `event.element.parent.ugg_controls_textfield`. This general approach is an alternative to reaching an element by starting at `screen`, but it is not applicable to every situation.
 
-You'll have noticed that we also saved the value of our slider/textfield to a new `global` variable called `button_count`, which will come in useful in the next chapter. Same as with `controls_active`, we' need to initialize a value for that field in `on_player_created`, so we add it in the appropriate spot:
+You'll have noticed that we also saved the value of our slider/textfield to a new `global` variable called `button_count`, which will come in useful in the next chapter. Same as with `controls_active`, we need to initialize a value for that field in `on_player_created`, so we add it in the appropriate spot:
 
 ```lua
 global.players[player.index] = { controls_active = true, button_count = 0 }
