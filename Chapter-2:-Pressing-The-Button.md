@@ -7,7 +7,7 @@ local controls_flow = content_frame.add{type="flow", name="controls_flow", direc
 controls_flow.add{type="button", name="ugg_controls_toggle", caption={"ugg.deactivate"}}
 ```
 
-In the first two lines, before creating the button itself, we add a couple of additional elements into which we nest our actual button. These are not necessary for our button to work, but they serve a purpose nonetheless. The first one, called `content_frame`, has a particular style (`"inside_shallow_frame_with_padding"`), which is just used to make the interface look the way it should, with a lighter, inlaid square to put our content into. Then, we add another layer called `controls_flow` which we'll use later on. You can tune out those two elements for now, they aren't relevant for the button itself.
+In the first two lines, before creating the button itself, we add a couple of additional elements into which we nest our actual button. These are not necessary for our button to work, but they serve a purpose nonetheless. The first one, called `content_frame`, has a custom style (`"ugg_content_frame"`), which is just used to make the interface look the way it should, with a lighter, inlaid square to put our content into. Then, we add another layer called `controls_flow` which we'll use later on. You can tune out those two elements for now, they aren't relevant for the button itself.
 
 The creation of the button itself will probably seem straightforward to you by now. We add an element of a certain `type`, with a certain `caption`, and we also give it a `name` in this instance. The prefix `ugg` in the button name is necessary to be able to detect it properly in the `on_gui_click` event as you'll see very soon. Running this code should produce a window that looks like this:
 
