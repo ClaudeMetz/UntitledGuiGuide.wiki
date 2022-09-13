@@ -13,7 +13,7 @@ The creation of the button itself will probably seem straightforward to you by n
 
 ![Screenshot of frame with button](https://github.com/ClaudeMetz/UntitledGuiGuide/blob/master/images/button_operational.png?raw=true)
 
-Now, building an interface is cool and all, but most of the time the purpose of the GUI is for the user to manipulate data of some kind. An example of this would be to allow the user to change a setting. That data needs to be retained somewhere, and Factorio has just the place for you: the [global](https://lua-api.factorio.com/latest/Global.html) table. If you're not familiar with `global`, please refer to the ['Before you get started'](https://github.com/ClaudeMetz/UntitledGuiGuide/wiki/Before-You-Get-Started) section to learn more before you proceed.
+Now, building an interface is cool and all, but most of the time the purpose of the GUI is for the user to manipulate data of some kind. An example of this would be to allow the user to change a setting. That data needs to be retained somewhere, and Factorio has just the place for you: the [global](https://lua-api.factorio.com/latest/Global.html) table. If you're not familiar with `global`, please refer to the [Factorio docs](https://lua-api.factorio.com/latest/Global.html) to learn more before you proceed.
 
 For now, we'll be using the `global` table to store a single variable called `controls_active`, which represents the current state of our button. If `controls_active` is `true`, the button will show `Deactivate`, and if it's `false`, the button will show `Activate`. Why we gave it that name will become clear later on.
 
@@ -49,7 +49,7 @@ script.on_event(defines.events.on_gui_click, function(event)
 end)
 ```
 
-The first line of the handler is important, as it makes sure we're even reacting to the right event. It checks the `name` of the element that was clicked on, and only if it matches the one *we* created does it run its code. This check is necessary because when we register for the `on_gui_click` event, we register for *all* clicks, even the ones on other mods's GUIs.
+The first line of the handler is important, as it makes sure we're even reacting to the right event. It checks the `name` of the element that was clicked on, and only if it matches the one *we* created does it run its code. This check is necessary because when we register for the `on_gui_click` event, we register for *all* clicks, even the ones on other mods' GUIs.
 
 The remaining code is pretty straightforward. We get the specific `global` table of the player whose button this is and flip the value of `controls_active`. If it was `true` before, it'll be `false` after, and vice-versa. Then, we want to change the caption on the `control_toggle` button. Thankfully, the event provides us with the element that was clicked, so we can easily get to it. We decide which of the two possible captions we'll show depending on the new value of `controls_active`. Bippity bop, we're done. We have a button that actually does something. Even if it's pretty useless for now. Go ahead and play with it. You've earned it.
 

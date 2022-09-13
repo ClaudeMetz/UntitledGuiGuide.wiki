@@ -70,7 +70,7 @@ script.on_init(function()
 end)
 ```
 
-Note that the local functions `build_interface()` and `initialize_global()` need to be defined before any event handlers that call them in our `control.lua` file due to how locals work in lua. In the same vein, `build_sprite_buttons()` needs to be defined before `build_interface()` is. In general, your file should be structured to first define all local functions in the appropriate order, then define the event handlers that rely upon these local functions. If your project gets bigger, you'll want to think about splitting your functionality into several files, but that's not something this tutorial will go into.
+Note that the local functions `build_interface()` and `initialize_global()` need to be defined before any event handlers that call them in our `control.lua` file due to how locals work in Lua. In the same vein, `build_sprite_buttons()` needs to be defined before `build_interface()` is. In general, your file should be structured to first define all local functions in the appropriate order, then define the event handlers that rely upon these local functions. If your project gets bigger, you'll want to think about splitting your functionality into several files, but that's not something this tutorial will go into.
 
 One last thing that should be brought up is the case of a player leaving the game permanently. This is pretty rare, but we should still clean up after them. Currently, when a player leaves, their entry in the `global` table would be left behind, polluting it unnessecarily. To prevent this, we need to listen to the [on_player_removed](https://lua-api.factorio.com/latest/events.html#on_player_removed) event and just get rid of their entry by setting it to `nil`:
 
