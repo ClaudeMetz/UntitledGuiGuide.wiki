@@ -1,4 +1,6 @@
-This project aims to teach you about building custom interfaces in [Factorio](https://factorio.com). It does so in two parts: First, a chapterized tutorial that guides you through the process, starting at the very basics of element creation and interaction handling. Second, it provides a loose collection of advanced topics that you can use to expand your knowledge. The main tutorial is intended to be done sequentially, as each chapter builds on the previous ones, while the advanced topics can be done in any order.
+This project aims to teach you about building custom interfaces in [Factorio](https://factorio.com). It does so in two parts: First, a chapterized tutorial that guides you through the process, starting at the very basics of element creation and interaction handling. Second, it provides a loose collection of advanced topics that you can use to expand your knowledge. 
+
+The main tutorial is intended to be done sequentially, as each chapter builds on the previous ones, while the advanced topics can be done in any order.
 
 ## Before You Get Started
 
