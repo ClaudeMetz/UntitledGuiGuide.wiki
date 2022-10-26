@@ -8,7 +8,7 @@ This tutorial presupposes that you are familiar with the very basics of modding 
 
 This is also neither a programming nor a Lua tutorial, please have a look at external resources like [this Lua tutorial](http://www.lua.org/pil/1.html) instead. The tutorial also makes use of [localised strings](https://wiki.factorio.com/Tutorial:Localisation), which won't be explicitly explained. You should also be familiar with the basics of how the Factorio [global table](https://lua-api.factorio.com/latest/Global.html) works as we'll be using it to store some data.
 
-Lastly, it is important to note that this is not a style guide. It shows you how the technical side of building a GUI works, but not necessarily which pre-made styles to use and how to properly lay out your interface. Please refer to [Raiguard's style guide](https://github.com/raiguard/Factorio-SmallMods/wiki/GUI-Style-Guide) [work in progress!] for a proper style guide after you've got the basics shown in this tutorial down.
+Lastly, it is important to note that this is not a style guide. It shows you how the technical side of building a GUI works, but not necessarily which pre-made styles to use and how to properly lay out your interface. Please refer to [Raiguard's style guide](https://man.sr.ht/~raiguard/factorio-gui-style-guide/) for a proper style guide after you've got the basics shown in this tutorial down.
 
 ## Following Along
 
