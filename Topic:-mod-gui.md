@@ -6,7 +6,7 @@ Starting with the button part, which will look something like this in-game:
 
 ![Screenshot highlighting the button flow](https://github.com/ClaudeMetz/UntitledGuiGuide/blob/master/images/mod_gui_button_flow.png?raw=true)
 
-This collection of buttons on the top left of the screen can be added to by any mod that wants to do so. Before this existed, mods added buttons of varying styles and sizes to the top left, which was quite messy. This library's goal is to unify the location and style used so it all blends together nicely. Do note that this is a legacy system. You should consider using a [shortcut](https://wiki.factorio.com/Prototype/Shortcut) instead for any new mod.
+This collection of buttons on the top left of the screen can be added to by any mod that wants to do so. Before this existed, mods added buttons of varying styles and sizes to the top left, which was quite messy. This library's goal is to unify the location and style used so it all blends together nicely. Do note that this is a legacy system. You should consider using a [shortcut](https://lua-api.factorio.com/latest/prototypes/ShortcutPrototype.html) instead for any new mod.
 
 Adding the button itself is pretty straightforward, there's just two aspects that need to be correct: The parent and the style of your button. A typical creation looks something like this:
 

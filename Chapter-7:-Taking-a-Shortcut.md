@@ -1,8 +1,8 @@
 This whole interface of ours works pretty well by this point, but it's a very particular type of GUI: One that's always on the screen. This is perfectly fine for some types of mods of course, but many will want to allow the user to toggle its visibility themselves. For this, some more infrastructure is needed.
 
-Now, there's several ways to give the user the ability to to bring up or hide the interface. One of them is the `mod-gui` system provided by the game, which will be covered as a separate topic of this tutorial. Another is to add a [quickbar shortcut](https://wiki.factorio.com/Prototype/Shortcut). The approach we'll take here though is to add a simple keyboard shortcut to our mod.
+Now, there's several ways to give the user the ability to to bring up or hide the interface. One of them is the `mod-gui` system provided by the game, which will be covered as a separate topic of this tutorial. Another is to add a [quickbar shortcut](https://lua-api.factorio.com/latest/prototypes/ShortcutPrototype.html). The approach we'll take here though is to add a simple keyboard shortcut to our mod.
 
-The game calls these 'custom inputs'. They are added in the data stage, meaning the game itself needs to be restarted for any changes to this code to take effect. We won't go into the details of their definition here, please take a look at the [wiki article](https://wiki.factorio.com/Prototype/CustomInput) if you want to know more. We'll just add this bit of code to the existing `data.lua` file:
+The game calls these 'custom inputs'. They are added in the data stage, meaning the game itself needs to be restarted for any changes to this code to take effect. We won't go into the details of their definition here, please take a look at the [wiki article](https://lua-api.factorio.com/latest/prototypes/CustomInputPrototype.html) if you want to know more. We'll just add this bit of code to the existing `data.lua` file:
 
 ```lua
 data:extend({
