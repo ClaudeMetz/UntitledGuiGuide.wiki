@@ -13,44 +13,44 @@ The creation of the button itself will probably seem straightforward to you by n
 
 ![Screenshot of frame with button](https://github.com/ClaudeMetz/UntitledGuiGuide/blob/master/images/button_operational.png?raw=true)
 
-Now, building an interface is cool and all, but most of the time the purpose of the GUI is for the user to manipulate data of some kind. An example of this would be to allow the user to change a setting. That data needs to be retained somewhere, and Factorio has just the place for you: the [global](https://lua-api.factorio.com/latest/Global.html) table. If you're not familiar with `global`, please refer to the [Factorio docs](https://lua-api.factorio.com/latest/Global.html) to learn more before you proceed.
+Now, building an interface is cool and all, but most of the time the purpose of the GUI is for the user to manipulate data of some kind. An example of this would be to allow the user to change a setting. That data needs to be retained somewhere, and Factorio has just the place for you: the [storage](https://lua-api.factorio.com/latest/auxiliary/storage.html) table. If you're not familiar with `storage`, please refer to the [Factorio docs](https://lua-api.factorio.com/latest/auxiliary/storage.html) to learn more before you proceed.
 
-For now, we'll be using the `global` table to store a single variable called `controls_active`, which represents the current state of our button. If `controls_active` is `true`, the button will show `Deactivate`, and if it's `false`, the button will show `Activate`. Why we gave it that name will become clear later on.
+For now, we'll be using the `storage` table to store a single variable called `controls_active`, which represents the current state of our button. If `controls_active` is `true`, the button will show `Deactivate`, and if it's `false`, the button will show `Activate`. Why we gave it that name will become clear later on.
 
-You might remember from earlier that every player has their own set of GUIs. What follows from this is that each player needs their own set of GUI variables. You can't save `controls_active` straight to `global` because you need to make sure that every player gets their own instance of that variable. To do that, we need to give each player a dedicated table in `global`. This happens in two steps: When the mod is first loaded, we add a `players` table to `global` within which our individual player tables will be placed. This needs to be done [on_init](https://lua-api.factorio.com/latest/LuaBootstrap.html#LuaBootstrap.on_init):
+You might remember from earlier that every player has their own set of GUIs. What follows from this is that each player needs their own set of GUI variables. You can't save `controls_active` straight to `storage` because you need to make sure that every player gets their own instance of that variable. To do that, we need to give each player a dedicated table in `storage`. This happens in two steps: When the mod is first loaded, we add a `players` table to `storage` within which our individual player tables will be placed. This needs to be done [on_init](https://lua-api.factorio.com/latest/classes/LuaBootstrap.html#on_init):
 
 ```lua
 script.on_init(function()
-    global.players = {}
+    storage.players = {}
 end)
 ```
 
-This is how the code for it would normally look like. In the case of this tutorial however, the bare-bones mod you downloaded already included a small `on_init` handler to disable freeplay's intro cutscene. What's important to know is that you can't register for the same event twice, otherwise you'll just overwrite the first handler with the second. So in this case, you'll need to add the line "`global.players = {}`" to the existing `on_init` handler instead of creating a new one.
+This is how the code for it would normally look like. In the case of this tutorial however, the bare-bones mod you downloaded already included a small `on_init` handler to disable freeplay's intro cutscene. What's important to know is that you can't register for the same event twice, otherwise you'll just overwrite the first handler with the second. So in this case, you'll need to add the line "`storage.players = {}`" to the existing `on_init` handler instead of creating a new one.
 
-Then, for each player that joins, we need to give them their own table in `global`. We have already registered the perfect event to do so: `on_player_created`, to the beginning of which (right after we grab our reference to `player`) we'll add the following line:
+Then, for each player that joins, we need to give them their own table in `storage`. We have already registered the perfect event to do so: `on_player_created`, to the beginning of which (right after we grab our reference to `player`) we'll add the following line:
 
 ```lua
-global.players[player.index] = { controls_active = true }
+storage.players[player.index] = { controls_active = true }
 ```
 
-This does two things at once: It creates the player's table in `global` *and* initializes our `controls_active` variable to `true` right away. We index `global.players` with the player's index, as that is an easy and unique way to identify players, and it's also what every GUI event provides us with by default.
+This does two things at once: It creates the player's table in `storage` *and* initializes our `controls_active` variable to `true` right away. We index `storage.players` with the player's index, as that is an easy and unique way to identify players, and it's also what every GUI event provides us with by default.
 
 With that out of the way, we can finally get to registering our [on_gui_click](https://lua-api.factorio.com/latest/events.html#on_gui_click) event handler. Inside that handler, we'll have the button click flip our `controls_active` boolean:
 
 ```lua
 script.on_event(defines.events.on_gui_click, function(event)
     if event.element.name == "ugg_controls_toggle" then
-        local player_global = global.players[event.player_index]
-        player_global.controls_active = not player_global.controls_active
+        local player_storage = storage.players[event.player_index]
+        player_storage.controls_active = not player_storage.controls_active
 
         local control_toggle = event.element
-        control_toggle.caption = (player_global.controls_active) and {"ugg.deactivate"} or {"ugg.activate"}
+        control_toggle.caption = (player_storage.controls_active) and {"ugg.deactivate"} or {"ugg.activate"}
     end
 end)
 ```
 
 The first line of the handler is important, as it makes sure we're even reacting to the right event. It checks the `name` of the element that was clicked on, and only if it matches the one *we* created does it run its code. This check is necessary because when we register for the `on_gui_click` event, we register for *all* clicks, even the ones on other mods' GUIs.
 
-The remaining code is pretty straightforward. We get the specific `global` table of the player whose button this is and flip the value of `controls_active`. If it was `true` before, it'll be `false` after, and vice-versa. Then, we want to change the caption on the `control_toggle` button. Thankfully, the event provides us with the element that was clicked, so we can easily get to it. We decide which of the two possible captions we'll show depending on the new value of `controls_active`. Bippity bop, we're done. We have a button that actually does something. Even if it's pretty useless for now. Go ahead and play with it. You've earned it.
+The remaining code is pretty straightforward. We get the specific `storage` table of the player whose button this is and flip the value of `controls_active`. If it was `true` before, it'll be `false` after, and vice-versa. Then, we want to change the caption on the `control_toggle` button. Thankfully, the event provides us with the element that was clicked, so we can easily get to it. We decide which of the two possible captions we'll show depending on the new value of `controls_active`. Bippity bop, we're done. We have a button that actually does something. Even if it's pretty useless for now. Go ahead and play with it. You've earned it.
 
 *You can download a snapshot of the mod at this point [here](https://github.com/ClaudeMetz/UntitledGuiGuide/raw/master/code/chapter-2/UntitledGuiGuide_1.1.2.zip).*
