@@ -1,4 +1,4 @@
-`mod-gui` is a little system the developers built into the game to try and give modders a unified way to present some buttons and small windows to the user. It's existed for quite a while, but never got official documentation besides the comments in its lua source file (found in `Factorio/data/core/lualib/mod-gui.lua`). It has mostly been replaced by the [shortcut bar](https://wiki.factorio.com/Shortcut_bar) and the ability to place frames anywhere using [LuaGui.screen](https://lua-api.factorio.com/latest/LuaGui.html#LuaGui.screen), but as it's still widely used, it makes sense to document it nonetheless.
+`mod-gui` is a little system the developers built into the game to try and give modders a unified way to present some buttons and small windows to the user. It's existed for quite a while, but never got official documentation besides the comments in its Lua source file (found in `Factorio/data/core/lualib/mod-gui.lua`). It has mostly been replaced by the [shortcut bar](https://wiki.factorio.com/Shortcut_bar) and the ability to place frames anywhere using [LuaGui.screen](https://lua-api.factorio.com/latest/classes/LuaGui.html#screen), but as it's still widely used, it makes sense to document it nonetheless.
 
 ## `mod-gui` Buttons
 
@@ -28,7 +28,7 @@ The `mod-gui` library has a separate secondary purpose, namely providing a share
 
 ![Screenshot highlighting the frame flow](https://github.com/ClaudeMetz/UntitledGuiGuide/blob/master/images/mod_gui_frame_flow.png?raw=true)
 
-This is a collection of frames that'll stack along the left side of the screen. Its purpose is similar to that of the `button_flow`, just for frames. Do note that this is also a legacy system, and should really be avoided. The better approach is to use [LuaGui.screen](https://lua-api.factorio.com/latest/LuaGui.html#LuaGui.screen) which both allows you to place your frame anywhere you want and also allows users to move it around if they need to.
+This is a collection of frames that'll stack along the left side of the screen. Its purpose is similar to that of the `button_flow`, just for frames. Do note that this is also a legacy system, and should really be avoided. The better approach is to use [LuaGui.screen](https://lua-api.factorio.com/latest/classes/LuaGui.html#screen) which both allows you to place your frame anywhere you want and also allows users to move it around if they need to.
 
 The implementation is very similar to the one for the `mod-gui` buttons:
 
