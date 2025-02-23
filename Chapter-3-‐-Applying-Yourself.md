@@ -85,4 +85,4 @@ Now, we can play with our new controls and they'll mirror each other properly. H
 
 And that's it for this chapter, hopefully it has made you more confident in how to build interfaces and handle their events. In the next chapter, we'll be expanding our interface with a variable amount of buttons and learn how to best deal with such a situation.
 
-*You can download a snapshot of the mod at this point [here](https://github.com/ClaudeMetz/UntitledGuiGuide/raw/master/code/chapter-3/UntitledGuiGuide_2.0.3.zip).*
+*You can download a snapshot of the mod at this point [here](https://github.com/ClaudeMetz/UntitledGuiGuide/raw/master/code/chapter-3/UntitledGuiGuide_1.1.3.zip).*
